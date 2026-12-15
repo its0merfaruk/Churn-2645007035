@@ -20,24 +20,9 @@ print("Eğitimde ayrılan oranı:", y_train.mean().round(3))
 print("Testte ayrılan oranı:", y_test.mean().round(3))
 
 from sklearn.pipeline import Pipeline            # adımları zincirleyen araç
-from sklearn.compose import ColumnTransformer    # her sütun grubuna ayrı işlem uygular
-from sklearn.impute import SimpleImputer         # boş hücreleri doldurur
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from src.preprocess import on_isleme_olustur     # ortak ön işleme
 
-# Sütunları ikiye ayır: sayılar ve yazılar
-sayisal = X.select_dtypes(include="number").columns.tolist()
-kategorik = [c for c in X.columns if c not in sayisal]
-print("Sayısal sütunlar:", sayisal)
-print("Kategorik sütun sayısı:", len(kategorik))
-
-on_isleme = ColumnTransformer([
-    # Sayılar: boşu medyanla doldur, sonra aynı ölçeğe getir (z-skor)
-    ("sayisal", Pipeline([("doldur", SimpleImputer(strategy="median")),
-                          ("olcekle", StandardScaler())]), sayisal),
-    # Yazılar: boşu en sık değerle doldur, sonra 0/1 sütunlara çevir
-    ("kategorik", Pipeline([("doldur", SimpleImputer(strategy="most_frequent")),
-                            ("kodla", OneHotEncoder(handle_unknown="ignore"))]), kategorik),
-])
+on_isleme = on_isleme_olustur(X)                 # ön işleme zincirini kur
 
 # Sadece EĞİTİM kısmından öğren ve dönüştür
 X_train_hazir = on_isleme.fit_transform(X_train)
