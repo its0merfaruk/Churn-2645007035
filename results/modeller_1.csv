@@ -1,0 +1,3 @@
+model,accuracy,F1,ROC-AUC (doğrulama),ROC-AUC (eğitim)
+CART (sınırsız derinlik),0.722 ± 0.018,0.475 ± 0.027,0.645 ± 0.018,1.000
+Naive Bayes (Gaussian),0.690 ± 0.007,0.585 ± 0.011,0.812 ± 0.011,0.814
