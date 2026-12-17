@@ -1,0 +1,5 @@
+model,accuracy,F1,precision,recall,ROC-AUC
+CART,0.803,0.57,0.665,0.498,0.842
+Naive Bayes,0.732,0.609,0.493,0.797,0.834
+k-NN,0.804,0.588,0.653,0.536,0.837
+Random Forest,0.817,0.573,0.738,0.468,0.852
