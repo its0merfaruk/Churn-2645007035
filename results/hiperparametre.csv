@@ -1,0 +1,5 @@
+model,accuracy,F1,ROC-AUC (doğrulama),ROC-AUC (eğitim),en iyi ayarlar
+CART,0.795 ± 0.017,0.554 ± 0.049,0.826 ± 0.019,0.859,"{'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 50}"
+Naive Bayes,0.727 ± 0.009,0.606 ± 0.015,0.821 ± 0.010,0.823,{'var_smoothing': 1.0}
+k-NN,0.788 ± 0.018,0.576 ± 0.030,0.828 ± 0.014,0.840,"{'n_neighbors': 61, 'p': 2, 'weights': 'uniform'}"
+Random Forest,0.795 ± 0.010,0.533 ± 0.030,0.841 ± 0.014,0.875,"{'n_estimators': 300, 'min_samples_leaf': 20, 'max_features': 'sqrt', 'max_depth': 12}"

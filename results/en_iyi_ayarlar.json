@@ -1,0 +1,21 @@
+{
+  "CART": {
+    "criterion": "gini",
+    "max_depth": 6,
+    "min_samples_leaf": 50
+  },
+  "Naive Bayes": {
+    "var_smoothing": 1.0
+  },
+  "k-NN": {
+    "n_neighbors": 61,
+    "p": 2,
+    "weights": "uniform"
+  },
+  "Random Forest": {
+    "n_estimators": 300,
+    "min_samples_leaf": 20,
+    "max_features": "sqrt",
+    "max_depth": 12
+  }
+}
