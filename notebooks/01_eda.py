@@ -95,6 +95,15 @@ for sutun in sayisal:
     alt, ust = q1 - 1.5 * iqr, q3 + 1.5 * iqr     # bu sınırların dışı "aykırı"
     adet = ((df[sutun] < alt) | (df[sutun] > ust)).sum()
     print(sutun, "aykırı değer sayısı:", adet)
+    
+# Aynı sayımı kalan ve ayrılan grupta ayrı ayrı yap
+for sutun in sayisal:
+    for grup, alt_tablo in df.groupby("Churn"):
+        x = alt_tablo[sutun].dropna()
+        q1, q3 = x.quantile([0.25, 0.75])
+        iqr = q3 - q1
+        adet = ((x < q1 - 1.5 * iqr) | (x > q3 + 1.5 * iqr)).sum()
+        print(sutun, "| Churn =", grup, "| aykırı değer sayısı:", adet)
 
 # GRAFİK 4: sözleşme türüne göre ayrılma oranı
 # Churn 0/1 olduğu için ortalaması = ayrılanların oranı
@@ -103,7 +112,7 @@ oran = df.groupby("Contract")["Churn"].mean().sort_values() * 100
 oran = oran.rename({"Month-to-month": "Aylık", "One year": "1 yıllık", "Two year": "2 yıllık"})
 oran.plot(kind="bar", color="tab:orange")
 plt.ylabel("Ayrılma oranı (%)")
-plt.title("Sözleşme türüne göre churn oranı")
+plt.title("Sözleşme türüne göre ayrılma oranı")
 plt.xticks(rotation=0)
 plt.xlabel(TR["Contract"])       # eksen adı
 plt.tight_layout()
