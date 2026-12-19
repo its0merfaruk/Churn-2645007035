@@ -1,0 +1,5 @@
+grup,deger,n,gercek_ayrilma_orani,tahmin_pozitif_orani,recall,AUC
+gender,Female,556,0.254,0.164,0.475,0.876
+gender,Male,571,0.27,0.168,0.461,0.829
+SeniorCitizen,0,940,0.234,0.14,0.436,0.849
+SeniorCitizen,1,187,0.401,0.294,0.56,0.838

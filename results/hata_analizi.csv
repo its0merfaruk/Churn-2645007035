@@ -1,0 +1,11 @@
+grup,deger,n,ayrilan,kacirilan,recall
+Contract,Month-to-month,621,260,122,0.531
+Contract,One year,213,27,27,0.0
+Contract,Two year,293,8,8,0.0
+InternetService,DSL,418,86,63,0.267
+InternetService,Fiber optic,475,190,75,0.605
+InternetService,No,234,19,19,0.0
+ay_grubu,0-12,347,172,56,0.674
+ay_grubu,13-24,147,45,35,0.222
+ay_grubu,25-48,269,50,38,0.24
+ay_grubu,49+,364,28,28,0.0

@@ -1,0 +1,4 @@
+karsilastirma,ort_fark,t,p,RF_onde_olan_kat
+Random Forest - CART,0.0142,4.46,0.011,5
+Random Forest - Naive Bayes,0.0195,4.09,0.015,5
+Random Forest - k-NN,0.0128,3.42,0.027,4
